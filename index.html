@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keep</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       TOP NAVIGATION BAR
+  ══════════════════════════════════════════════ -->
+  <header class="topbar">
+
+    <div class="topbar-left">
+      <button class="icon-btn" id="sidebarToggle" title="Main menu">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
+        </svg>
+      </button>
+      <a class="brand" href="#">
+        <div class="brand-icon">
+          <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#FBC02D" d="M33 6H15C9.5 6 5 10.5 5 16v16c0 5.5 4.5 10 10 10h18c5.5 0 10-4.5 10-10V16C43 10.5 38.5 6 33 6z"/>
+            <path fill="#F9A825" d="M33 6H24v36h9c5.5 0 10-4.5 10-10V16C43 10.5 38.5 6 33 6z"/>
+            <path fill="#FFF" d="M27 34h-6v-2.3c-3.5-1.6-6-5.1-6-9.2 0-5.5 4.5-10 10-10s10 4.5 10 10c0 4.1-2.5 7.6-6 9.2V34z"/>
+            <rect fill="#FBC02D" x="20" y="35" width="8" height="2" rx="1"/>
+            <rect fill="#FBC02D" x="21" y="38" width="6" height="2" rx="1"/>
+          </svg>
+        </div>
+        <span class="brand-name">Keep</span>
+      </a>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-wrap">
+        <span class="search-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.49 19l-5.73-5.73C15.53 12.2 16 10.91 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.41 0 2.7-.47 3.77-1.24L19 20.49 20.49 19zM5 9.5C5 7.01 7.01 5 9.5 5S14 7.01 14 9.5 11.99 14 9.5 14 5 11.99 5 9.5z"/>
+          </svg>
+        </span>
+        <input id="searchInput" type="text" placeholder="Search" autocomplete="off" />
+        <button class="clear-btn" id="clearBtn" title="Clear search">&#x2715;</button>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button class="icon-btn" title="Refresh" id="refreshBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="darkToggle" title="Toggle dark mode" aria-label="Toggle dark mode"></button>
+      <button class="icon-btn" id="viewToggleBtn" title="Toggle view">
+        <svg id="viewIcon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M3 5v14h17V5H3zm4 12H5v-2h2v2zm0-4H5v-2h2v2zm0-4H5V7h2v2zm11 8H9v-2h9v2zm0-4H9v-2h9v2zm0-4H9V7h9v2z"/>
+        </svg>
+      </button>
+      <button class="icon-btn" title="Settings" id="settingsBtn">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19.43 12.98c.04-.32.07-.64.07-.98 0-.34-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98 0 .33.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.58 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zm-7.43 2.52c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/>
+        </svg>
+      </button>
+      <button class="icon-btn" title="Google apps">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM6 14c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM6 20c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm6 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+        </svg>
+      </button>
+      <button class="avatar" title="Account">J</button>
+    </div>
+
+  </header>
+
+  <!-- ══════════════════════════════════════════════
+       SIDEBAR + MAIN CONTENT WRAPPER
+  ══════════════════════════════════════════════ -->
+  <div class="app-body">
+
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="sidebar-nav">
+
+        <a class="nav-item active" data-view="notes" href="#">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2 12.68V16h-4v-2.32C8.48 12.56 7 10.93 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.93-1.48 3.56-3 4.68z"/>
+            </svg>
+          </span>
+          <span class="nav-label">Notes</span>
+        </a>
+
+        <a class="nav-item" data-view="reminders" href="#">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M18 17v-6c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v6H4v2h16v-2h-2zm-2 0H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6zm-4 5c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2z"/>
+            </svg>
+          </span>
+          <span class="nav-label">Reminders</span>
+        </a>
+
+        <a class="nav-item" data-view="labels" href="#">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.63 5.84C17.27 5.33 16.67 5 16 5L5 5.01C3.9 5.01 3 5.9 3 7v10c0 1.1.9 1.99 2 1.99L16 19c.67 0 1.27-.33 1.63-.84L22 12l-4.37-6.16z"/>
+            </svg>
+          </span>
+          <span class="nav-label">Edit labels</span>
+        </a>
+
+        <a class="nav-item" data-view="archive" href="#">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z"/>
+            </svg>
+          </span>
+          <span class="nav-label">Archive</span>
+        </a>
+
+        <a class="nav-item" data-view="bin" href="#">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M15 4V3H9v1H4v2h1v13c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V6h1V4h-5zm2 15H7V6h10v13zM9 8h2v9H9zm4 0h2v9h-2z"/>
+            </svg>
+          </span>
+          <span class="nav-label">Bin</span>
+        </a>
+
+      </nav>
+    </aside>
+
+    <!-- Mobile sidebar backdrop -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- Note Creator Box -->
+      <div class="note-creator" id="creator">
+
+        <!-- Collapsed state -->
+        <div class="creator-collapsed" id="creatorCollapsed">
+          <span class="creator-placeholder">Take a note...</span>
+          <div class="creator-collapsed-icons">
+            <button class="icon-btn" id="newCheckboxBtn" title="New list">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="newDrawBtn" title="New note with drawing">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>
+              </svg>
+            </button>
+            <button class="icon-btn" id="newImageBtn" title="New note with image">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Expanded state (title + body + colour row) -->
+        <div class="creator-expanded" id="creatorExpanded">
+          <input id="ctitle" type="text" placeholder="Title" />
+          <textarea id="cbody" placeholder="Take a note..." rows="3"></textarea>
+          <div class="creator-footer">
+            <div class="color-row" id="ccolors"></div>
+            <button class="close-btn" id="creatorClose">Close</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Notes grid injected by script.js -->
+      <div id="container"></div>
+
+    </main>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Edit modal -->
+  <div class="overlay" id="overlay">
+    <div class="modal" id="modal">
+      <input id="mtitle" type="text" placeholder="Title" />
+      <textarea id="mbody" placeholder="Take a note..." rows="6"></textarea>
+      <div class="modal-footer">
+        <div class="modal-colors" id="mcolors"></div>
+        <button class="close-btn" id="modalClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
